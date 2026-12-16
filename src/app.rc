@@ -1,0 +1,54 @@
+/**
+  app.rc
+  Faro: how much of your Claude plan is left, on every computer you use.
+
+  Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+  Date: December 14, 2026
+  SPDX-License-Identifier: GPL-2.0-only
+
+  The icon (and its six tile colours, made by tools/make_icon.py), the two probe scripts (run on the measured computer, see probe.c), the version
+  block and the manifest (themed common controls, per-monitor DPI aware).
+**/
+
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APP            ICON    "../assets/app.ico"
+IDI_TILE_FIRST + 0 ICON    "../assets/icons/faro_night.ico"
+IDI_TILE_FIRST + 1 ICON    "../assets/icons/faro_blue.ico"
+IDI_TILE_FIRST + 2 ICON    "../assets/icons/faro_teal.ico"
+IDI_TILE_FIRST + 3 ICON    "../assets/icons/faro_amber.ico"
+IDI_TILE_FIRST + 4 ICON    "../assets/icons/faro_red.ico"
+IDI_TILE_FIRST + 5 ICON    "../assets/icons/faro_purple.ico"
+IDR_PROBE_WINDOWS  RCDATA  "probe_windows.ps1"
+IDR_PROBE_POSIX    RCDATA  "probe_posix.py"
+
+/* 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID, 24 = RT_MANIFEST */
+1 24 "../assets/manifest.xml"
+
+1 VERSIONINFO
+FILEVERSION     FARO_VER_MAJOR,FARO_VER_MINOR,FARO_VER_PATCH,0
+PRODUCTVERSION  FARO_VER_MAJOR,FARO_VER_MINOR,FARO_VER_PATCH,0
+FILEOS          0x40004
+FILETYPE        0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Gabriel Castiglia"
+            VALUE "FileDescription",  "Faro"
+            VALUE "FileVersion",      FARO_VERSION_STR
+            VALUE "InternalName",     "faro"
+            VALUE "OriginalFilename", "faro.exe"
+            VALUE "ProductName",      "Faro"
+            VALUE "ProductVersion",   FARO_VERSION_STR
+            VALUE "LegalCopyright",   "(C) 2026 Gabriel Castiglia"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

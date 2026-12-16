@@ -1,0 +1,43 @@
+# Faro -- files git leaves out.
+# Copyright (C) 2026 Gabriel Castiglia. Licensed under the GNU GPL, version 2 only.
+# SPDX-License-Identifier: GPL-2.0-only
+
+# --- Build output (tools/build.py, tools/make_installer.py) ---
+build/
+out/
+*.o
+*.res
+
+# --- Settings of a portable copy (next to the executable) ---
+faro.ini
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- Office temporary files (tools/make_guide.py) ---
+~$*.docx
+
+# --- Signing (never commit keys, certificates or secrets) ---
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# --- IDE / editor ---
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- OS ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Logs / temp ---
+*.log
+*.tmp
